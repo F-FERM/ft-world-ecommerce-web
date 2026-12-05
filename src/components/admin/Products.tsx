@@ -53,7 +53,9 @@ export interface Product {
   _id: string;
   isDeleted: boolean;
   name: string;
+  subHead?: string;
   slug: string;
+  productDescription?: string;
   compatibleDescription: string;
   compatibleValues: string;
   category: CategoryRef | string;
@@ -79,7 +81,9 @@ export interface Product {
 
 export interface ProductPayload {
   name: string;
+  subHead: string;
   slug: string;
+  productDescription: string;
   compatibleDescription: string;
   compatibleValues: string;
   category: string;
@@ -187,7 +191,9 @@ const nameOf = (v: { name: string } | string | null | undefined) =>
 
 interface FormValues {
   name: string;
+  subHead: string;
   slug: string;
+  productDescription: string;
   compatibleDescription: string;
   compatibleValues: string;
   category: string;
@@ -211,7 +217,9 @@ interface FormValues {
 
 const EMPTY: FormValues = {
   name: "",
+  subHead: "",
   slug: "",
+  productDescription: "",
   compatibleDescription: "",
   compatibleValues: "",
   category: "",
@@ -235,7 +243,9 @@ const EMPTY: FormValues = {
 
 const fromProduct = (p: Product): FormValues => ({
   name: p.name ?? "",
+  subHead: p.subHead ?? "",
   slug: p.slug ?? "",
+  productDescription: p.productDescription ?? "",
   compatibleDescription: p.compatibleDescription ?? "",
   compatibleValues: p.compatibleValues ?? "",
   category: idOf(p.category),
@@ -268,7 +278,9 @@ const splitList = (s: string, sep: string | RegExp) =>
 
 const toPayload = (v: FormValues): ProductPayload => ({
   name: v.name.trim(),
+  subHead: v.subHead.trim(),
   slug: v.slug.trim(),
+  productDescription: v.productDescription.trim(),
   compatibleDescription: v.compatibleDescription.trim(),
   compatibleValues: v.compatibleValues.trim(),
   category: v.category,
@@ -665,6 +677,13 @@ function ProductForm({
           />
         </Field>
 
+        <Field label="Sub Head" htmlFor="subHead">
+          <input
+            {...text("subHead")}
+            placeholder="eg. High-Yield Laser Toner Cartridge"
+          />
+        </Field>
+
         <Field label="Slug" required error={errors.slug} htmlFor="slug">
           <input
             id="slug"
@@ -733,6 +752,14 @@ function ProductForm({
           />
         </Field>
       </div>
+
+      <Field label="Product Description" htmlFor="productDescription">
+        <textarea
+          {...text("productDescription")}
+          rows={3}
+          placeholder="Detailed product description shown under Product Details"
+        />
+      </Field>
 
       <ImagesUploader
         images={values.images}

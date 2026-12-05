@@ -20,10 +20,11 @@ export interface NavChild {
   href: string;
 }
 
-/** Parents have no href: they only label / open their children. */
+/** Parents without children link directly to their category page. */
 export interface NavItem {
   id: string;
   label: string;
+  href: string;
   children?: NavChild[];
 }
 
@@ -67,6 +68,7 @@ const mapCategoryTree = ({ data }: CategoryTreeResponse): NavItem[] =>
     return {
       id: parent._id,
       label: parent.name,
+      href: `/${parent.slug}`,
       ...(children.length > 0 && { children }),
     };
   });
@@ -134,7 +136,16 @@ const DesktopNavItem = memo(function DesktopNavItem({
           />
         </button>
       ) : (
-        <span className={desktopParentClass}>{item.label}</span>
+        <Link
+          href={item.href}
+          className={cn(
+            desktopParentClass,
+            "transition-colors hover:bg-white focus-visible:bg-white",
+            focusRing
+          )}
+        >
+          {item.label}
+        </Link>
       )}
 
       {item.children && (
@@ -230,7 +241,17 @@ const MobileNavItem = memo(function MobileNavItem({
           )}
         </>
       ) : (
-        <span className={cn(linkText, "block px-3 py-3")}>{item.label}</span>
+        <Link
+          href={item.href}
+          onClick={onNavigate}
+          className={cn(
+            linkText,
+            "block rounded-[8px] px-3 py-3 transition-colors hover:bg-[#F3E9F2] focus-visible:bg-[#F3E9F2]",
+            focusRing
+          )}
+        >
+          {item.label}
+        </Link>
       )}
     </li>
   );
