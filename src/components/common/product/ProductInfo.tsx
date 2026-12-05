@@ -18,7 +18,7 @@ export default function ProductInfo({ product }: { product: ProductDetail }) {
   const router = useRouter();
   const [qty, setQty] = useState(1);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const { fullTitle, features, price, oldPrice, discount, inStock, stock } = product;
+  const { fullTitle, subHead, features, price, oldPrice, discount, inStock, stock } = product;
   const total = Math.round(price * qty * 100) / 100;
 
   const { mutate: addToCart, isPending: adding } = useAddToCart();
@@ -51,9 +51,16 @@ export default function ProductInfo({ product }: { product: ProductDetail }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="break-words text-[32px] font-semibold capitalize leading-[150%] tracking-[0.09em] text-black sm:text-[44px] 2xl:text-[60px]">
-        {fullTitle}
-      </h1>
+      <div>
+        {/* <h1 className="break-words text-[32px] font-semibold capitalize leading-[150%] tracking-[0.09em] text-black sm:text-[44px] 2xl:text-[60px]">
+          {fullTitle}
+        </h1> */}
+        {subHead && (
+        <h1 className="break-words text-[32px] font-semibold capitalize leading-[150%] tracking-[0.09em] text-black sm:text-[44px] 2xl:text-[60px]">
+            {subHead}
+          </h1>
+        )}
+      </div>
 
       {features.length > 0 && (
         <ul className="mb-8 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">

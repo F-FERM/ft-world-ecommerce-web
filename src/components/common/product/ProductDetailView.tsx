@@ -10,6 +10,7 @@ import { ProductDetail } from "@/src/api/products";
 const containerPadding = "px-4 sm:px-8 xl:px-12 2xl:px-[227px]";
 
 export default function ProductDetailView({ product }: { product: ProductDetail }) {
+  
   return (
     <main
       className={cn(
@@ -26,8 +27,8 @@ export default function ProductDetailView({ product }: { product: ProductDetail 
               <h2 className="text-[32px] font-semibold capitalize leading-[1.2] text-black sm:text-[42px] 2xl:text-[55px] 2xl:leading-[70px]">
                 Product Details
               </h2>
-              <p className="mt-3 text-[16px] leading-[1.3] tracking-[0.03em] text-[#4E4E4E] sm:text-[18px] 2xl:text-[22px]">
-                {product.description}
+              <p className="mt-3 whitespace-pre-line text-[16px] leading-[1.3] tracking-[0.03em] text-[#4E4E4E] sm:text-[18px] 2xl:text-[22px]">
+                {product.productDescription || product.description}
               </p>
             </section>
           </div>

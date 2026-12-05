@@ -115,7 +115,7 @@ const ProductCard = ({ product, onAddToCart, className }: ProductCardProps) => {
       </button>
 
       {/* Image */}
-      <div className="relative aspect-[296/200] w-full">
+      <div className="relative aspect-[396/200] w-full">
         <Image
           src={image}
           alt={title}

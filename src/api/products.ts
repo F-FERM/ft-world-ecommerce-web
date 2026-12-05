@@ -10,7 +10,9 @@ const FALLBACK_IMAGE = "/products/placeholder.png";
 export interface ApiProduct {
   _id: string;
   name: string;
+  subHead?: string;
   slug: string;
+  productDescription?: string;
   description?: string;
   compatibleDescription: string;
   compatibleValues: string;
@@ -34,6 +36,8 @@ export interface ProductDetail {
   id: string;
   slug: string;
   fullTitle: string;
+  subHead?: string;
+  productDescription?: string;
   description: string;
   features: string[];
   gallery: string[];
@@ -95,11 +99,15 @@ export const toCardProduct = (p: ApiProduct): Product => {
 // Detail page shape
 const toProductDetail = (p: ApiProduct): ProductDetail => {
   const discount = calcDiscount(p.sellingPrice, p.originalPrice);
+  const productDescription = p.productDescription?.trim() || undefined;
   return {
     id: p._id,
     slug: p.slug,
     fullTitle: p.name,
+    subHead: p.subHead?.trim() || undefined,
+    productDescription,
     description:
+      productDescription ||
       p.description?.trim() ||
       [p.compatibleDescription, p.compatibleValues].filter(Boolean).join(" "),
     features: p.highlights ?? [],
@@ -123,7 +131,7 @@ const toProductDetail = (p: ApiProduct): ProductDetail => {
 /* -------------------------------- fetchers -------------------------------- */
 
 async function getJson<T>(path: string): Promise<T | null> {
-  const res = await fetch(`${API_URL}${path}`, { next: { revalidate: 300 } });
+  const res = await fetch(`${API_URL}${path}`, { cache: "no-store" });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Request failed (${res.status}): ${path}`);
   return res.json();

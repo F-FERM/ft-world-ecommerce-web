@@ -37,7 +37,6 @@ const calcDiscount = (selling: number, original: number) =>
 const fetchPopularProducts = async (): Promise<PopularProductsResponse> => {
   // replace with your existing API client / endpoint
   const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/products/popular`);
-  console.log(res,'res');
   
   if (!res.ok) throw new Error("Failed to fetch popular products");
   return res.json();
@@ -110,7 +109,6 @@ const PopularProducts = ({
     if (!filter?.category) return products;
     return products.filter((p) => p.category === filter.category);
   }, [activeFilter, products]);
-console.log(visibleProducts,'visible');
 
   const handleAddToCart = useCallback(
     (product: Product) => {
