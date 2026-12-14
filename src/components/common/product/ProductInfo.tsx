@@ -63,18 +63,21 @@ export default function ProductInfo({ product }: { product: ProductDetail }) {
       </div>
 
       {features.length > 0 && (
-        <ul className="mb-8 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
-          {features.map((f) => (
-            <li
-              key={f}
-              className="flex items-center gap-2 text-[14px] font-normal uppercase leading-[100%] text-[#515151] sm:text-[16px] 2xl:text-[18px]"
-            >
-              <span className="size-1 shrink-0 rounded-full bg-[#515151]" aria-hidden />
-              {f}
-            </li>
-          ))}
-        </ul>
-      )}
+  <ul className="mb-8 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
+    {features.map((f) => (
+      <li
+        key={f}
+        className="flex items-start gap-2 text-[14px] font-normal uppercase leading-[1.3] text-[#515151] sm:text-[16px] 2xl:text-[18px]"
+      >
+        <span
+          className="mt-[calc(0.65em-2px)] size-1 shrink-0 rounded-full bg-[#515151]"
+          aria-hidden
+        />
+        {f}
+      </li>
+    ))}
+  </ul>
+)}
 
       {/* Stock pill + price */}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
